@@ -1,71 +1,375 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karantina 13 — Gizlilik Politikası / Privacy Policy</title>
-<style>
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.6; color: #222; background: #fff; }
-  h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
-  hr { margin: 2.5rem 0; border: none; border-top: 1px solid #ddd; }
-  small { color: #666; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karantina 13: Sessiz Protokol | Mobil zombi korku oyunu</title>
+<meta name="description" content="Şehir mühürlendi ve karanlıkta bir şeyler seni dinliyor. Karantina 13: Sessiz Protokol, iPhone ve iPad için ücretsiz 3D zombi korku ve aksiyon oyunu. 300 görev, 24 boss, arkadaşlarınla 6 kişiye kadar.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://harungcr73.github.io/karantina13/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6839243819">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karantina 13: Sessiz Protokol">
+<meta property="og:description" content="Bir ses çıkar, hepsi gelir. Mobilde 3D zombi korku ve aksiyon oyunu.">
+<meta property="og:url" content="https://harungcr73.github.io/karantina13/">
+<meta property="og:image" content="https://harungcr73.github.io/karantina13/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/hero-loop-poster.jpg">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Karantina 13: Sessiz Protokol",
+  "alternateName": "Quarantine 13: Silent Protocol",
+  "description": "Mobil 3D zombi korku ve aksiyon oyunu. Zombiler seni görür ve duyar.",
+  "genre": ["Korku", "Aksiyon", "Hayatta kalma"],
+  "gamePlatform": ["iOS"],
+  "operatingSystem": "iOS 15.0 veya üstü",
+  "applicationCategory": "Game",
+  "contentRating": "17+",
+  "playMode": ["SinglePlayer", "CoOp"],
+  "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 6},
+  "inLanguage": ["tr", "en", "de", "es", "pt", "fr"],
+  "url": "https://apps.apple.com/tr/app/quarantine-13-silent-protocol/id6839243819",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}
+}
+</script>
 </head>
 <body>
-<h1>Karantina 13: Sessiz Protokol — Gizlilik Politikası</h1>
-<small>Son güncelleme: 29 Kasım 2026</small>
+<a class="skip" href="#ses">İçeriğe geç</a>
 
-<h2>Toplanan veriler</h2>
-<p>Karantina 13: Sessiz Protokol ("Oyun") sizden hesap, ad, e-posta veya hassas konum istemez; geliştiricinin sunucularında kişisel veri saklanmaz. Kamera veya kişi listesi erişimi yoktur. Mikrofon yalnızca arkadaşlarla oyunda sesli sohbet için, siz MİKROFON düğmesini açtığınızda kullanılır. Tek kişilik oyun internet olmadan da oynanır.</p>
+<!-- GATE: blast doors + sound choice -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-door gate-door-l" aria-hidden="true"><span class="hazard"></span></div>
+  <div class="gate-door gate-door-r" aria-hidden="true"><span class="hazard"></span></div>
+  <div class="gate-core">
+    <div class="gate-13" aria-hidden="true">13</div>
+    <p class="gate-title" id="gate-title">Karantina bölgesine giriliyor</p>
+    <div class="gate-bar" aria-hidden="true"><i id="gate-bar"></i></div>
+    <div class="gate-choice" id="gate-choice">
+      <button class="gate-btn gate-btn-sound" type="button" data-enter="sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        Sesli gir
+        <small>Kulaklık önerilir</small>
+      </button>
+      <button class="gate-btn" type="button" data-enter="silent">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="x" d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+        Sessiz gir
+        <small>Sesi sonra açabilirsin</small>
+      </button>
+    </div>
+  </div>
+</div>
 
-<h2>Reklamlar (Google AdMob)</h2>
-<p>Oyunda Google AdMob reklamları gösterilir. Google ve reklam ortakları; reklam kimliği, cihaz ve uygulama bilgileri, IP adresinden elde edilen yaklaşık konum, reklam görüntüleme/tıklama ve tanılama verilerini reklam sunmak, ölçmek ve dolandırıcılığı önlemek için işleyebilir. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de reklamdan önce Google onay formu gösterilir; seçiminizi oyunda AYARLAR &gt; REKLAM İZNİ bölümünden değiştirebilirsiniz. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz. Ödüllü reklamlar isteğe bağlıdır; "Reklamsız oyun" satın alımı görev sonu reklamlarını kaldırır.</p>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
 
-<h2>Uygulama içi satın alma</h2>
-<p>Satın almalar Google Play veya App Store üzerinden yapılır. Kart ve ödeme bilgileriniz mağaza tarafından işlenir, bize ulaşmaz. Satın alma makbuz kodu yalnızca ürünü size vermek için cihazınızda saklanır.</p>
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="Karantina 13 ana sayfa">
+    <img src="assets/icon.webp" alt="" width="38" height="38">
+    <span>Karantina 13</span>
+  </a>
+  <nav class="nav-links" aria-label="Bölümler">
+    <a href="#ses">Ses</a>
+    <a href="#fragman">Fragman</a>
+    <a href="#goruntuler">Görüntüler</a>
+    <a href="#zombiler">Zombiler</a>
+    <a href="#arkadaslarla">Arkadaşlarla</a>
+  </nav>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sesi aç">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-label">Ses kapalı</span>
+  </button>
+  <a class="btn btn-red btn-sm nav-cta" data-store="appstore" href="https://apps.apple.com/tr/app/quarantine-13-silent-protocol/id6839243819">Ücretsiz indir</a>
+</header>
 
-<h2>Arkadaşlarla oyun ve sohbet</h2>
-<p> "Arkadaşlarla Oyna" isteğe bağlıdır: bir oda kurduğunuzda veya odaya katıldığınızda karakterinize verdiğiniz isim, seçtiğiniz karakter, seviyeniz, oyun içi hareketleriniz oda sohbetine yazdıklarınız ve MİKROFON düğmesini açtığınızda sesiniz yalnızca aynı odadaki oyunculara, anlık olarak iletilir; ses ve mesajlar hiçbir yerde kaydedilmez veya saklanmaz. Mikrofon varsayılan olarak kapalıdır, izin istendiğinde reddedebilir ve dilediğiniz an kapatabilirsiniz; bir oyuncuyu susturduğunuzda sesi de duyulmaz. Farklı ağlardaki oyuncuları buluşturmak için bu bilgiler, oda kodundan türetilen anahtarla şifrelenmiş olarak bir aktarma (relay) sunucusundan geçer; aktarma sunucusu bağlanan cihazların IP adresini görür. Aynı yerel ağda oynanırken cihazlar doğrudan bağlanır. Sohbette küfür süzgeci ve oyuncu susturma vardır; sohbet ayarlardan tamamen kapatılabilir.</p>
+<main>
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-media" aria-hidden="true">
+    <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-loop-poster.jpg">
+      <source src="assets/video/hero-loop.mp4" type="video/mp4">
+    </video>
+    <canvas class="rain" id="rain"></canvas>
+    <div class="dark" id="dark"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-alarm"></div>
+  </div>
 
-<h2>Cihazda saklanan veriler</h2>
-<p>Oyun ilerlemeniz (açılan görevler, krediler, silahlar) ve ayarlarınız (ses seviyesi, grafik kalitesi vb.) yalnızca cihazınızda, uygulamanın kendi depolama alanında saklanır. Oyun ilerlemesi bize veya başka birine gönderilmez. Uygulamayı silmek bu verileri de kalıcı olarak siler.</p>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker reveal-h"><span class="rec"></span>Canlı yayın kesildi, saat 03:17</p>
+      <h1 id="hero-title" class="logo">
+        <span class="logo-main" data-split>Karantina 13</span>
+        <span class="logo-sub glitch" data-text="Sessiz Protokol">Sessiz Protokol</span>
+      </h1>
+      <p class="hero-lede reveal-h">Şehir mühürlendi. Karanlıkta bir şeyler seni dinliyor. Koşarsan duyulursun, ateş edersen yerini belli edersin. Burada en büyük silahın sessizliğin.</p>
+      <div class="store-row reveal-h">
+        <a class="store store-apple magnetic" data-store="appstore" href="https://apps.apple.com/tr/app/quarantine-13-silent-protocol/id6839243819">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c.03 2.87 2.5 3.83 2.53 3.84-.02.07-.4 1.36-1.3 2.69-.78 1.15-1.6 2.29-2.88 2.31-1.26.02-1.67-.75-3.11-.75-1.45 0-1.9.73-3.09.77-1.24.05-2.18-1.24-2.97-2.38-1.61-2.34-2.85-6.6-1.19-9.48.82-1.43 2.29-2.34 3.89-2.36 1.21-.02 2.36.82 3.1.82.74 0 2.13-1.01 3.6-.86.61.03 2.33.25 3.44 1.86-.09.06-2.05 1.2-2.02 3.54M14 4.6c.66-.8 1.1-1.9.98-3-.95.04-2.1.63-2.78 1.43-.61.7-1.15 1.83-1 2.9 1.06.08 2.14-.54 2.8-1.33"/></svg>
+          <span><small>App Store'dan</small>Ücretsiz indir</span>
+        </a>
+        <span class="store store-play is-soon" aria-label="Google Play sürümü yakında">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Zm10.5 10.7 2.6 2.6-11 6.3 8.4-8.9Zm0-2.2L6.3 2 17.3 8.3l-2.6 2.6Zm3.7-1.8 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-2.8-2.9 2.8-2.9Z"/></svg>
+          <span><small>Google Play</small>Yakında</span>
+        </span>
+        <a class="btn-trailer magnetic" href="#fragman" data-trailer>
+          <span class="btn-trailer-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+          Fragmanı izle
+        </a>
+      </div>
+    </div>
 
-<h2>Çocuklar</h2>
-<p>Oyun korku temalı şiddet içerdiğinden 13 yaş altı çocuklara yönelik değildir. Çocuklardan bilerek veri toplamayız; reklamlar çocuklara yönelik değildir.</p>
+    <div class="meter reveal-h" id="meter" role="group" aria-labelledby="meter-label">
+      <div class="meter-head">
+        <span id="meter-label">Çıkardığın ses</span>
+        <output class="meter-val" id="meter-val">0</output>
+      </div>
+      <div class="meter-bars" aria-hidden="true"></div>
+      <p class="meter-status" id="meter-status" aria-live="polite">Sessizsin. Seni duymuyorlar.</p>
+      <p class="meter-hint"><span class="hint-pointer">Fenerin imlecin. Fareyi hızlı oynatırsan duyarlar.</span><span class="hint-touch">Ekranda parmağını hızlı gezdirirsen duyarlar.</span></p>
+    </div>
+  </div>
 
-<h2>Değişiklikler</h2>
-<p>Bu politika değişirse güncel sürüm bu sayfada yayınlanır.</p>
+  <a class="scroll-cue" href="#ses" aria-label="Aşağı in"><span>Aşağı in. Yavaşça.</span><i></i></a>
+</section>
 
-<h2>İletişim</h2>
-<p>Sorularınız için: <a href="mailto:harunge53@gmail.com">harunge53@gmail.com</a></p>
+<!-- QUARANTINE TAPE -->
+<div class="tapes" aria-hidden="true">
+  <div class="tape tape-a"><div class="tape-track">
+    <span>Karantina bölgesi</span><b>13</b><span>Girmeyin</span><b>13</b><span>Bir ses çıkar, hepsi gelir</span><b>13</b><span>Karantina bölgesi</span><b>13</b><span>Girmeyin</span><b>13</b><span>Bir ses çıkar, hepsi gelir</span><b>13</b>
+  </div></div>
+  <div class="tape tape-b"><div class="tape-track">
+    <span>Sessiz kal</span><b>✕</b><span>Hayatta kal</span><b>✕</b><span>Sessiz kal</span><b>✕</b><span>Hayatta kal</span><b>✕</b><span>Sessiz kal</span><b>✕</b><span>Hayatta kal</span><b>✕</b><span>Sessiz kal</span><b>✕</b><span>Hayatta kal</span><b>✕</b>
+  </div></div>
+</div>
 
-<hr>
+<!-- SES / RADAR -->
+<section class="sound" id="ses" aria-labelledby="sound-title">
+  <div class="wrap sound-grid">
+    <div class="sound-intro">
+      <h2 id="sound-title" class="h-stencil reveal"><span>Bir ses çıkar,</span> <span>hepsi gelir.</span></h2>
+      <p class="reveal">Zombiler seni görür ve <em>duyar</em>. Ayak seslerin, silah atışların ve bilerek çıkardığın gürültüler onları üzerine çeker. Eğilerek sessizce ilerle ya da gürültüyü sen başlat, sürüyü tuzağa çek.</p>
 
-<h1>Karantina 13: Silent Protocol — Privacy Policy</h1>
-<small>Last updated: November 29, 2026</small>
+      <ul class="loud-list reveal" id="loud-list" aria-label="Hareketler ve çıkardıkları ses">
+        <li><button type="button" data-lvl="0.12" data-sfx="adim2" data-label="Eğilerek ilerlemek">
+          <span class="loud-name">Eğilerek ilerlemek</span><span class="loud-bar"><i style="--lvl:.1"></i></span><span class="loud-note">Neredeyse duyulmazsın.</span></button></li>
+        <li><button type="button" data-lvl="0.32" data-sfx="adim1" data-label="Yürümek">
+          <span class="loud-name">Yürümek</span><span class="loud-bar"><i style="--lvl:.3"></i></span><span class="loud-note">Yakındakiler kafasını çevirir.</span></button></li>
+        <li><button type="button" data-lvl="0.6" data-sfx="kos" data-label="Koşmak">
+          <span class="loud-name">Koşmak</span><span class="loud-bar"><i style="--lvl:.6"></i></span><span class="loud-note">Ayak sesin koridor boyunca yankılanır.</span></button></li>
+        <li><button type="button" data-lvl="0.88" data-sfx="ates" data-label="Ateş etmek">
+          <span class="loud-name">Ateş etmek</span><span class="loud-bar"><i style="--lvl:.9"></i></span><span class="loud-note">Yerin artık herkesçe biliniyor.</span></button></li>
+        <li class="is-lure"><button type="button" data-lvl="1" data-sfx="stinger" data-label="Ses çıkar düğmesi">
+          <span class="loud-name">Ses çıkar düğmesi</span><span class="loud-bar"><i style="--lvl:1"></i></span><span class="loud-note">Gürültüyü silaha çevir, sürüyü tuzağa çek.</span></button></li>
+      </ul>
+      <p class="loud-foot reveal">Bir harekete dokun, radarda ne olduğunu gör. Ses açıksa duyarsın da.</p>
+    </div>
 
-<h2>Data collection</h2>
-<p>Karantina 13: Silent Protocol (the "Game") does not ask for an account, name, e-mail or precise location, and the developer stores no personal data on its own servers. The Game does not access the camera or contacts. The microphone is used only for voice chat with friends, while you turn the MIC button on. Single-player also works offline.</p>
+    <figure class="radar reveal" aria-label="Ses radarı: seçili hareketin kaç zombiyi çektiğini gösterir">
+      <canvas id="radar" width="640" height="640"></canvas>
+      <figcaption class="radar-read">
+        <span class="radar-act" id="radar-act">Yürümek</span>
+        <span class="radar-count"><b id="radar-count">0</b> zombi seni duydu</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
-<h2>Ads (Google AdMob)</h2>
-<p>The Game shows Google AdMob ads. Google and its advertising partners may process the advertising ID, device and app information, approximate location derived from the IP address, ad views/clicks and diagnostics to serve and measure ads and prevent fraud. See <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>. In the EEA, the UK and Switzerland a Google consent form is shown before ads; you can change your choice in SETTINGS. You can reset or delete your advertising ID in Android settings. Rewarded ads are optional; the "No ads" purchase removes the ads shown after missions.</p>
+<!-- FRAGMAN -->
+<section class="film" id="fragman" aria-labelledby="film-title">
+  <div class="film-sticky">
+    <h2 id="film-title" class="film-title">Fragman</h2>
+    <div class="film-frame" id="film-frame">
+      <video id="film-video" muted loop playsinline preload="none" poster="assets/video/fragman-poster.jpg">
+        <source src="assets/video/fragman.mp4" type="video/mp4">
+      </video>
+      <button class="film-unmute" id="film-unmute" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+        <span>Sesi aç</span>
+      </button>
+    </div>
+  </div>
+</section>
 
-<h2>In-app purchases</h2>
-<p>Purchases are made through Google Play or the App Store. Payment details are processed by the store and never reach us. The purchase token is stored only on your device to deliver the item.</p>
+<!-- GÖRÜNTÜLER: horizontal pinned track -->
+<section class="hscroll" id="goruntuler" aria-labelledby="shots-title">
+  <div class="hscroll-sticky">
+    <div class="hscroll-head wrap">
+      <h2 id="shots-title" class="h-stencil">Oyundan görüntüler</h2>
+      <p class="hscroll-count" aria-hidden="true"><b id="shot-idx">01</b> / 06</p>
+    </div>
+    <div class="hscroll-track" id="hscroll-track">
+      <figure class="shot"><div class="shot-img tilt"><img src="assets/shots/suru.webp" alt="Yağmur altında bir sürü zombi oyuncuya doğru koşuyor." loading="lazy" width="1600" height="900"></div><figcaption><b>Sürü</b>Bir ses yeter. Gerisini onlar halleder.</figcaption></figure>
+      <figure class="shot"><div class="shot-img tilt"><img src="assets/shots/alev.webp" alt="Gaz maskeli bir asker alev silahıyla zombi kalabalığını yakıyor." loading="lazy" width="1600" height="900"></div><figcaption><b>100 silah</b>Tabancadan alev makinesine, katanadan motorlu testereye.</figcaption></figure>
+      <figure class="shot"><div class="shot-img tilt"><img src="assets/shots/boss.webp" alt="Hapishane koridorunda dev kırmızı bir boss oyuncunun üzerine geliyor." loading="lazy" width="1600" height="900"></div><figcaption><b>24 dev boss</b>Her bölgenin sonunda evre değiştiren bir dev.</figcaption></figure>
+      <figure class="shot"><div class="shot-img tilt"><img src="assets/shots/kahraman.webp" alt="Ana menüde kahraman seçimi: Er Kemal." loading="lazy" width="1600" height="900"></div><figcaption><b>8 kahraman</b>Er Kemal ile başla, hepsinin kilidini aç.</figcaption></figure>
+      <figure class="shot"><div class="shot-img tilt"><img src="assets/shots/isin.webp" alt="Oyuncu ışın silahıyla karanlıkta zombilere ateş ediyor." loading="lazy" width="1600" height="900"></div><figcaption><b>Işın silahı</b>Karanlığı yaran tek şey.</figcaption></figure>
+      <figure class="shot"><div class="shot-img tilt"><img src="assets/shots/gorev.webp" alt="Görev ekranı: rehineleri çıkışa götürme görevi." loading="lazy" width="1600" height="900"></div><figcaption><b>300 görev</b>Rehineleri kurtar, kanıt topla, kaç.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-<h2>Play with friends and chat</h2>
-<p> "Play with Friends" is optional: when you create or join a room, the name you give your character, your selected character, your level, your in-game actions the messages you write in the room chat and, while the MIC button is on, your voice are sent only to the players in that room in real time; voice and messages are never recorded or stored. The microphone is off by default, you can deny the permission and turn it off at any time, and muting a player also mutes their voice. To connect players on different networks, this data passes through a relay server, encrypted with a key derived from the room code; the relay server can see the IP address of connecting devices. On the same local network, devices connect directly. The chat has a profanity filter and player mute, and can be turned off in settings.</p>
+<!-- SAYILAR -->
+<section class="tally" aria-labelledby="tally-title">
+  <div class="wrap">
+    <h2 id="tally-title" class="visually-hidden">Oyunda neler var</h2>
+    <ul class="counts">
+      <li><b data-count="300">300</b><span>görev</span></li>
+      <li><b data-count="12">12</b><span>bölge</span></li>
+      <li><b data-count="18">18</b><span>zombi türü</span></li>
+      <li class="is-red"><b data-count="24">24</b><span>dev boss</span></li>
+      <li><b data-count="100">100</b><span>silah</span></li>
+      <li><b data-count="12">12</b><span>patlayıcı</span></li>
+      <li><b data-count="8">8</b><span>kahraman</span></li>
+      <li><b data-count="6">6</b><span>kişiye kadar</span></li>
+    </ul>
+    <p class="tally-sub reveal">Sessiz Hastane'den Kayıp Metro'ya, Derin Laboratuvar'dan Sıfır Noktası'na. Kanıt topla, gücü geri getir, rehineleri kurtar ve kaç.</p>
+  </div>
+</section>
 
-<h2>Data stored on your device</h2>
-<p>Your game progress and settings are stored only locally on your device, inside the app's private storage. Game progress is never sent to us or anyone else. Uninstalling the app permanently deletes this data.</p>
+<!-- ZOMBİLER -->
+<section class="zombies" id="zombiler" aria-labelledby="z-title">
+  <div class="wrap">
+    <div class="z-head">
+      <h2 id="z-title" class="h-stencil reveal">Onları tanı.</h2>
+      <p class="reveal">18 türden beşi. Karta dokun, sesini dinle.</p>
+    </div>
+    <div class="z-grid">
+      <button class="zcard reveal" type="button" data-sfx="ciglik">
+        <span class="zcard-threat" aria-hidden="true"><i style="--t:.8"></i></span>
+        <span class="zcard-name">Çığlıkçı</span>
+        <span class="zcard-desc">Seni görünce çığlık atar, bütün sürüyü uyandırır.</span>
+        <span class="zcard-wave" aria-hidden="true"></span>
+      </button>
+      <button class="zcard reveal" type="button" data-sfx="hirlama">
+        <span class="zcard-threat" aria-hidden="true"><i style="--t:.9"></i></span>
+        <span class="zcard-name">Kör Avcı</span>
+        <span class="zcard-desc">Görmez. Yalnızca sesi duyar ve sesin geldiği yere koşar.</span>
+        <span class="zcard-wave" aria-hidden="true"></span>
+      </button>
+      <button class="zcard reveal" type="button" data-sfx="surungen">
+        <span class="zcard-threat" aria-hidden="true"><i style="--t:.6"></i></span>
+        <span class="zcard-name">Sürüngen</span>
+        <span class="zcard-desc">Yerde sürünür. Sen yukarıya bakarken alttan gelir.</span>
+        <span class="zcard-wave" aria-hidden="true"></span>
+      </button>
+      <button class="zcard reveal" type="button" data-sfx="fisilti">
+        <span class="zcard-threat" aria-hidden="true"><i style="--t:.7"></i></span>
+        <span class="zcard-name">Fantom</span>
+        <span class="zcard-desc">Loşlukta kaybolur. Fenerini tuttuğunda belirir.</span>
+        <span class="zcard-wave" aria-hidden="true"></span>
+      </button>
+      <button class="zcard reveal" type="button" data-sfx="inilti">
+        <span class="zcard-threat" aria-hidden="true"><i style="--t:.65"></i></span>
+        <span class="zcard-name">Bölünen</span>
+        <span class="zcard-desc">Öldüğünü sandığın anda ikiye ayrılır.</span>
+        <span class="zcard-wave" aria-hidden="true"></span>
+      </button>
+      <button class="zcard zcard-boss reveal" type="button" data-sfx="boss">
+        <img src="assets/shots/boss-crop.webp" alt="" loading="lazy" width="800" height="450">
+        <span class="zcard-threat" aria-hidden="true"><i style="--t:1"></i></span>
+        <span class="zcard-name">Kırık Cerrah</span>
+        <span class="zcard-desc">Kuzey Hapishanesi'nin bossu. Ve 23 tane daha var.</span>
+        <span class="zcard-wave" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</section>
 
-<h2>Children</h2>
-<p>The Game contains horror-themed violence and is not directed at children under 13. We do not knowingly collect data from children and ads are not directed at children.</p>
+<!-- CO-OP -->
+<section class="coop" id="arkadaslarla" aria-labelledby="coop-title">
+  <div class="wrap coop-grid">
+    <div class="lobby reveal" aria-hidden="true">
+      <div class="lobby-top"><span>Oda kodu</span><span class="lobby-live"><i></i>Bağlı</span></div>
+      <div class="lobby-code" id="lobby-code"><i>K</i><i>1</i><i>3</i><i>S</i><i>P</i></div>
+      <ul class="lobby-players" id="lobby-players"></ul>
+      <div class="lobby-chat" id="lobby-chat"></div>
+    </div>
+    <div class="coop-copy">
+      <h2 id="coop-title" class="h-stencil reveal">Arkadaşlarını çağır.</h2>
+      <p class="reveal">Oda kur, çıkan 5 harfli kodu gönder. Aynı Wi-Fi'da olmanız gerekmez. 6 kişiye kadar aynı karantinada, sırt sırta.</p>
+      <ul class="ticks reveal">
+        <li>Oda içinde sesli ve yazılı sohbet</li>
+        <li>Küfür süzgeci ve oyuncu susturma</li>
+        <li>Sonsuz Zombi modunda büyüyen sürüler</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<h2>Changes</h2>
-<p>If this policy changes, the updated version will be published on this page.</p>
+<!-- KULAKLIK TESTİ -->
+<section class="ears" aria-labelledby="ears-title">
+  <div class="wrap ears-grid">
+    <div>
+      <h2 id="ears-title" class="h-giant reveal">Kulaklık tak.</h2>
+      <p class="ears-lede reveal">Oyunda zombilerin nereden geldiğini kulağınla bulursun. Burada dene: bir zombi inleyecek. Soldan mı geldi, sağdan mı?</p>
+    </div>
+    <div class="ears-game reveal" id="ears-game">
+      <div class="ears-head" aria-hidden="true">
+        <span class="ear ear-l"></span>
+        <span class="ears-ring"></span>
+        <span class="ear ear-r"></span>
+      </div>
+      <button class="btn btn-red ears-play" id="ears-play" type="button">Zombiyi dinle</button>
+      <div class="ears-guess" id="ears-guess" hidden>
+        <button class="btn btn-ghost" type="button" data-side="-1">Soldan</button>
+        <button class="btn btn-ghost" type="button" data-side="1">Sağdan</button>
+      </div>
+      <p class="ears-result" id="ears-result" aria-live="polite">Skor: 0 / 0</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="facts">
+      <li class="reveal"><b>İnternetsiz oyna.</b> Tek kişilik bölümler çevrimdışı çalışır.</li>
+      <li class="reveal"><b>Adil oyun.</b> Her şey oynayarak kazanılır. Görev sırasında reklam çıkmaz.</li>
+      <li class="reveal"><b>Mobil için yapıldı.</b> Yüzen joystick, kaydırarak nişan, nişan yardımı, 3 grafik ayarı.</li>
+      <li class="reveal"><b>6 dil.</b> Türkçe, English, Deutsch, Español, Português, Français.</li>
+    </ul>
+  </div>
+</section>
 
-<h2>Contact</h2>
-<p><a href="mailto:harunge53@gmail.com">harunge53@gmail.com</a></p>
+<!-- İNDİR -->
+<section class="final" id="indir" aria-labelledby="final-title">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="wrap final-inner">
+    <img class="final-icon" src="assets/icon.webp" alt="Karantina 13 uygulama simgesi" width="140" height="140" loading="lazy">
+    <h2 id="final-title" class="final-title reveal"><span>Sessiz kal.</span> <span>Hayatta kal.</span></h2>
+    <p class="reveal">Ücretsiz indir. İlk görev seni Servis Koridoru'nda bekliyor.</p>
+    <div class="store-row store-row-center reveal">
+      <a class="store store-apple store-xl magnetic" data-store="appstore" href="https://apps.apple.com/tr/app/quarantine-13-silent-protocol/id6839243819">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c.03 2.87 2.5 3.83 2.53 3.84-.02.07-.4 1.36-1.3 2.69-.78 1.15-1.6 2.29-2.88 2.31-1.26.02-1.67-.75-3.11-.75-1.45 0-1.9.73-3.09.77-1.24.05-2.18-1.24-2.97-2.38-1.61-2.34-2.85-6.6-1.19-9.48.82-1.43 2.29-2.34 3.89-2.36 1.21-.02 2.36.82 3.1.82.74 0 2.13-1.01 3.6-.86.61.03 2.33.25 3.44 1.86-.09.06-2.05 1.2-2.02 3.54M14 4.6c.66-.8 1.1-1.9.98-3-.95.04-2.1.63-2.78 1.43-.61.7-1.15 1.83-1 2.9 1.06.08 2.14-.54 2.8-1.33"/></svg>
+        <span><small>App Store'dan</small>Ücretsiz indir</span>
+      </a>
+      <span class="store store-play is-soon" aria-label="Google Play sürümü yakında">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Zm10.5 10.7 2.6 2.6-11 6.3 8.4-8.9Zm0-2.2L6.3 2 17.3 8.3l-2.6 2.6Zm3.7-1.8 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-2.8-2.9 2.8-2.9Z"/></svg>
+        <span><small>Google Play</small>Yakında</span>
+      </span>
+    </div>
+    <p class="final-age">17+. Yoğun korku ve oyun içi şiddet içerir. iPhone ve iPad, iOS 15 veya üstü. Uygulama içi satın alma ve isteğe bağlı reklamlar vardır.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 Karantina 13: Sessiz Protokol. Sürüm 1.7.1.</p>
+    <nav aria-label="Alt bağlantılar">
+      <a href="destek/">Destek</a>
+      <a href="gizlilik/">Gizlilik politikası</a>
+      <a href="#top">Başa dön</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
 </body>
 </html>
