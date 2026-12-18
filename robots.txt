@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harungcr73.github.io/karantina13/sitemap.xml
+Sitemap: https://karantina13.vercel.app/sitemap.xml
